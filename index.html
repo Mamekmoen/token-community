@@ -10,100 +10,123 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --navy:#070f24; --navy2:#0b1734; --card:#101f42; --gold:#f5c542; --gold2:#d9a521;
-    --teal:#2dd4bf; --text:#eef2ff; --muted:#a9b6d3; --line:rgba(245,197,66,.25);
+    --blue:#1b9bd8; --blue-dark:#1280b8; --ink:#1d2733; --muted:#5b6b7c;
+    --gold:#f5c542; --gold-dark:#d9a521; --bg:#ffffff; --soft:#f4f8fb; --line:#dbe7ef;
+    --purple:#7b7390; --teal:#5fa8a0; --green:#7d9b76; --pink:#ef7d7d;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{background:var(--navy);color:var(--text);font-family:'Inter',system-ui,sans-serif;line-height:1.6}
+  body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;line-height:1.6}
   a{color:inherit;text-decoration:none}
   .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
   /* topbar */
-  .topbar{background:#050a1a;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
-  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:8px;padding-bottom:8px;gap:12px;flex-wrap:wrap}
-  .topbar b{color:var(--gold)}
-  .topbar .links a{margin-left:16px;font-weight:600}
-  .topbar .links a:hover{color:var(--gold)}
+  .topbar{background:var(--blue);color:#fff;font-size:13.5px}
+  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:9px;padding-bottom:9px;gap:12px;flex-wrap:wrap}
+  .topbar .left span{margin-right:22px}
+  .quick{position:relative}
+  .quick > button{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.55);padding:6px 14px;border-radius:4px;font-weight:600;cursor:pointer;font-size:13.5px}
+  .quick .menu{display:none;position:absolute;right:0;top:calc(100% + 6px);background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 30px rgba(0,0,0,.18);min-width:210px;z-index:99;overflow:hidden}
+  .quick .menu a{display:block;padding:10px 16px;font-size:14px}
+  .quick .menu a:hover{background:var(--soft);color:var(--blue-dark)}
+  .quick.open .menu{display:block}
   /* header */
-  header{background:var(--navy2);border-bottom:1px solid var(--line)}
-  header .wrap{display:flex;align-items:center;gap:16px;padding-top:16px;padding-bottom:16px}
-  header img{width:64px;height:64px;border-radius:50%;box-shadow:0 0 0 2px var(--gold)}
-  header h1{font-family:'Playfair Display',serif;font-size:30px;line-height:1.1}
-  header h1 span{color:var(--gold)}
+  header{background:#fff}
+  header .wrap{display:flex;align-items:center;gap:16px;padding-top:20px;padding-bottom:20px}
+  header img{width:66px;height:66px;border-radius:50%;box-shadow:0 0 0 2px var(--gold)}
+  header h1{font-family:'Playfair Display',serif;font-size:32px;line-height:1.1;color:var(--ink)}
+  header h1 span{color:var(--gold-dark)}
   header p{color:var(--muted);font-size:14px}
+  .search{margin-left:auto;display:flex;align-items:center;border-bottom:2px solid var(--line);padding-bottom:4px}
+  .search input{border:none;outline:none;font-size:15px;font-style:italic;color:var(--ink);width:190px;background:transparent}
+  .search button{background:none;border:none;cursor:pointer;font-size:17px;color:var(--ink)}
   /* nav */
-  nav{position:sticky;top:0;z-index:50;background:rgba(7,15,36,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  nav .wrap{display:flex;align-items:center;gap:26px;padding-top:12px;padding-bottom:12px;overflow-x:auto;white-space:nowrap}
-  nav a{font-weight:700;font-size:14px;letter-spacing:.4px}
-  nav a:hover{color:var(--gold)}
-  nav .buy{margin-left:auto;background:linear-gradient(180deg,var(--gold),var(--gold2));color:#231a00;padding:9px 20px;border-radius:999px;font-weight:800}
-  nav .buy:hover{color:#231a00;filter:brightness(1.08)}
+  nav{background:var(--blue);position:sticky;top:0;z-index:50}
+  nav .wrap{display:flex;align-items:center;gap:30px;padding-top:0;padding-bottom:0;overflow-x:auto;white-space:nowrap}
+  nav a{color:#fff;font-weight:700;font-size:14px;letter-spacing:.4px;padding:15px 2px;display:inline-block}
+  nav a:hover{text-decoration:underline}
+  nav .buy{margin-left:auto;background:#fff;color:var(--blue-dark);padding:8px 18px;border-radius:999px;font-weight:800}
+  nav .buy:hover{text-decoration:none;background:var(--gold);color:#231a00}
   /* hero */
-  .hero{background:url('hero.webp') center/cover no-repeat;position:relative}
-  .hero::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,15,36,.92) 30%,rgba(7,15,36,.35))}
-  .hero .wrap{position:relative;padding-top:84px;padding-bottom:84px;max-width:1120px}
-  .hero .badge{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700;letter-spacing:1px}
-  .hero h2{font-family:'Playfair Display',serif;font-size:52px;line-height:1.12;margin:20px 0 16px;max-width:640px}
+  .hero{background:url('hero.webp') center/cover no-repeat;position:relative;color:#fff}
+  .hero::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,20,40,.72) 25%,rgba(5,20,40,.15))}
+  .hero .wrap{position:relative;padding-top:96px;padding-bottom:150px}
+  .hero h2{font-size:54px;font-weight:800;line-height:1.15;letter-spacing:.5px;max-width:640px;text-transform:uppercase}
   .hero h2 span{color:var(--gold)}
-  .hero p{color:var(--muted);max-width:560px;font-size:17px}
-  .hero .cta{margin-top:28px;display:flex;gap:14px;flex-wrap:wrap}
-  .btn{display:inline-block;padding:14px 28px;border-radius:999px;font-weight:800;font-size:15px}
-  .btn-gold{background:linear-gradient(180deg,var(--gold),var(--gold2));color:#231a00}
-  .btn-ghost{border:1px solid var(--gold);color:var(--gold)}
-  .btn:hover{filter:brightness(1.1)}
-  /* stats */
-  .stats{background:var(--navy2);border-bottom:1px solid var(--line)}
-  .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding-top:26px;padding-bottom:26px}
-  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
-  .stat b{display:block;font-size:20px;color:var(--gold)}
-  .stat small{color:var(--muted);font-size:12.5px;letter-spacing:.4px}
+  .hero p{max-width:540px;margin-top:16px;font-size:17px;color:#e8f2f9}
+  .hero .btn{display:inline-block;margin-top:28px;background:var(--blue);color:#fff;padding:15px 34px;font-weight:800;letter-spacing:.6px;border-radius:4px}
+  .hero .btn:hover{background:var(--blue-dark)}
+  .hero .btn.gold{background:linear-gradient(180deg,var(--gold),var(--gold-dark));color:#231a00;margin-left:10px}
+  /* feature boxes */
+  .features{margin-top:-110px;position:relative;z-index:5}
+  .features .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+  .feat{padding:30px 24px;color:#fff;text-align:center}
+  .feat .ic{font-size:38px}
+  .feat h4{font-size:20px;margin:10px 0 8px}
+  .feat p{font-size:14px;color:rgba(255,255,255,.92)}
+  .feat.purple{background:var(--purple)} .feat.teal{background:var(--teal)}
+  .feat.green{background:var(--green)} .feat.pink{background:var(--pink)}
   /* sections */
   section{padding:64px 0}
-  h3.title{font-family:'Playfair Display',serif;font-size:34px;text-align:center}
-  h3.title span{color:var(--gold)}
-  .subtitle{text-align:center;color:var(--muted);max-width:640px;margin:10px auto 36px}
-  .about-box{max-width:820px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px}
-  .about-box p{color:var(--muted);margin-bottom:14px}
-  .about-box p b{color:var(--text)}
+  h3.title{font-family:'Playfair Display',serif;font-size:36px;text-align:center;color:var(--ink)}
+  h3.title span{color:var(--gold-dark)}
+  .subtitle{text-align:center;color:var(--muted);max-width:660px;margin:10px auto 36px}
+  .welcome-text{max-width:820px;margin:0 auto;text-align:center;color:var(--muted)}
+  .welcome-text p{margin-bottom:14px}
+  .welcome-text b{color:var(--ink)}
+  .chips{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+  .chip{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:9px 20px;font-weight:700;font-size:14px}
+  .chip b{color:var(--gold-dark)}
   .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:0 4px 14px rgba(20,50,80,.05)}
   .card .num{font-size:30px}
-  .card h4{margin:10px 0 6px;font-size:18px;color:var(--gold)}
+  .card h4{margin:10px 0 6px;font-size:18px;color:var(--blue-dark)}
   .card p{color:var(--muted);font-size:14.5px}
-  .card b.big{font-size:22px;color:var(--text)}
+  .card b.big{font-size:21px;color:var(--ink)}
+  .alt{background:var(--soft)}
   /* contract */
-  .contract{background:var(--navy2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .contract-box{max-width:820px;margin:0 auto;background:#050a1a;border:1px dashed var(--gold);border-radius:16px;padding:22px;text-align:center}
-  .contract-box code{display:block;word-break:break-all;font-size:16px;color:var(--gold);margin:10px 0 16px}
-  .copy-btn{background:linear-gradient(180deg,var(--gold),var(--gold2));color:#231a00;border:none;padding:11px 26px;border-radius:999px;font-weight:800;cursor:pointer;font-size:14px}
-  .copy-btn:hover{filter:brightness(1.1)}
+  .contract-box{max-width:820px;margin:0 auto;background:#fff;border:2px dashed var(--gold-dark);border-radius:16px;padding:24px;text-align:center}
+  .contract-box code{display:block;word-break:break-all;font-size:16.5px;color:var(--gold-dark);font-weight:700;margin:10px 0 16px}
+  .copy-btn{background:var(--blue);color:#fff;border:none;padding:12px 28px;border-radius:999px;font-weight:800;cursor:pointer;font-size:14px}
+  .copy-btn:hover{background:var(--blue-dark)}
   /* community */
-  .comm{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .comm a{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;text-align:center}
-  .comm a:hover{border-color:var(--gold)}
-  .comm .ic{font-size:34px}
-  .comm h4{margin:8px 0 4px;color:var(--gold)}
-  .comm p{color:var(--muted);font-size:14px}
-  footer{background:#050a1a;border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:13.5px}
+  .comm{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .comm a{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;text-align:center;box-shadow:0 4px 14px rgba(20,50,80,.05)}
+  .comm a:hover{border-color:var(--blue)}
+  .comm .ic{font-size:32px}
+  .comm h4{margin:8px 0 4px;color:var(--blue-dark)}
+  .comm p{color:var(--muted);font-size:13.5px}
+  .noresult{display:none;text-align:center;color:var(--muted);padding:10px}
+  footer{background:#0d1b2a;color:#b9c9d6;padding:36px 0;font-size:13.5px}
   footer .wrap{text-align:center}
   footer b{color:var(--gold)}
+  @media(max-width:900px){ .comm{grid-template-columns:repeat(2,1fr)} }
   @media(max-width:820px){
-    .hero h2{font-size:36px}
-    .stats .wrap{grid-template-columns:repeat(2,1fr)}
-    .grid,.comm{grid-template-columns:1fr}
-    header h1{font-size:24px}
+    .hero h2{font-size:34px}
+    .hero .wrap{padding-top:64px;padding-bottom:130px}
+    .features .wrap{grid-template-columns:repeat(2,1fr)}
+    .grid{grid-template-columns:1fr}
+    .search{display:none}
+    header h1{font-size:25px}
   }
+  @media(max-width:520px){ .features .wrap{grid-template-columns:1fr} .comm{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
 
 <div class="topbar">
   <div class="wrap">
-    <div>🪙 <b>$TCOM</b> — Live di BNB Chain lewat four.meme</div>
-    <div class="links">
-      <a href="https://t.me/tokencommunity26" target="_blank" rel="noopener">Telegram</a>
-      <a href="https://x.com/trandanalisis" target="_blank" rel="noopener">X</a>
-      <a href="https://four.meme/token/0x9f768bf5399679815ed0461f36cbce0133814444?code=MZ5Q2CUCKCPY" target="_blank" rel="noopener">four.meme</a>
+    <div class="left">
+      <span>✉️ komunitas@tokencommunity</span>
+      <span>✈️ t.me/tokencommunity26</span>
+    </div>
+    <div class="quick" id="quickBox">
+      <button onclick="document.getElementById('quickBox').classList.toggle('open')">Quick links ▾</button>
+      <div class="menu">
+        <a href="https://four.meme/token/0x9f768bf5399679815ed0461f36cbce0133814444?code=MZ5Q2CUCKCPY" target="_blank" rel="noopener">Beli $TCOM di four.meme</a>
+        <a href="https://t.me/tokencommunity26" target="_blank" rel="noopener">Channel Telegram</a>
+        <a href="https://t.me/tokencommunity_officialgroup" target="_blank" rel="noopener">Grup Diskusi</a>
+        <a href="https://x.com/trandanalisis" target="_blank" rel="noopener">X @trandanalisis</a>
+      </div>
     </div>
   </div>
 </div>
@@ -115,11 +138,16 @@
       <h1>Token <span>Community</span></h1>
       <p>$TCOM — Built by the Community, for the Community.</p>
     </div>
+    <form class="search" onsubmit="return doSearch(event)">
+      <input id="searchInput" type="text" placeholder="Search ..." aria-label="Cari di halaman ini">
+      <button type="submit" aria-label="Cari">🔍</button>
+    </form>
   </div>
 </header>
 
 <nav>
   <div class="wrap">
+    <a href="#">BERANDA</a>
     <a href="#tentang">TENTANG</a>
     <a href="#tokenomics">TOKENOMICS</a>
     <a href="#cara-beli">CARA BELI</a>
@@ -131,66 +159,85 @@
 
 <div class="hero">
   <div class="wrap">
-    <span class="badge">FAIR LAUNCH • TANPA PRESALE</span>
-    <h2>Built by the <span>Community</span>,<br>for the <span>Community</span>.</h2>
+    <h2>Built by the <span>Community</span>, for the <span>Community</span></h2>
     <p>Token Community ($TCOM) sekarang live di BNB Chain lewat four.meme. Supply 1 miliar, fair launch di bonding curve — tanpa presale. Jadilah yang awal. Jadilah bagian dari ceritanya.</p>
-    <div class="cta">
-      <a class="btn btn-gold" href="https://four.meme/token/0x9f768bf5399679815ed0461f36cbce0133814444?code=MZ5Q2CUCKCPY" target="_blank" rel="noopener">Beli di four.meme</a>
-      <a class="btn btn-ghost" href="https://t.me/tokencommunity26" target="_blank" rel="noopener">Gabung Telegram</a>
-    </div>
+    <a class="btn" href="https://four.meme/token/0x9f768bf5399679815ed0461f36cbce0133814444?code=MZ5Q2CUCKCPY" target="_blank" rel="noopener">BELI $TCOM</a>
+    <a class="btn gold" href="https://t.me/tokencommunity26" target="_blank" rel="noopener">GABUNG TELEGRAM</a>
   </div>
 </div>
 
-<div class="stats">
+<div class="features">
   <div class="wrap">
-    <div class="stat"><b>1.000.000.000</b><small>TOTAL SUPPLY $TCOM</small></div>
-    <div class="stat"><b>BNB Chain</b><small>JARINGAN (BSC)</small></div>
-    <div class="stat"><b>0% Tax</b><small>PAJAK TRANSAKSI</small></div>
-    <div class="stat"><b>17,8 BNB</b><small>TARGET KURVA → PANCAKESWAP</small></div>
+    <div class="feat purple" data-search="fair launch tanpa presale bonding curve adil semua sama">
+      <div class="ic">🚀</div>
+      <h4>Fair Launch</h4>
+      <p>Tanpa presale dan tanpa alokasi orang dalam. Semua orang mulai dari titik yang sama di bonding curve.</p>
+    </div>
+    <div class="feat teal" data-search="komunitas kami telegram grup diskusi channel anggota">
+      <div class="ic">👥</div>
+      <h4>Komunitas Kami</h4>
+      <p>Komunitas yang aktif di Telegram — channel pengumuman resmi dan grup diskusi untuk semua anggota.</p>
+    </div>
+    <div class="feat green" data-search="tokenomics jelas supply 1 miliar tax 0 transparan">
+      <div class="ic">📋</div>
+      <h4>Tokenomics Jelas</h4>
+      <p>Supply tetap 1 miliar, tax 0%, semua angka terbuka dan bisa dicek langsung di four.meme.</p>
+    </div>
+    <div class="feat pink" data-search="update setiap hari kabar terbaru pengumuman progress kurva pancakeswap">
+      <div class="ic">📅</div>
+      <h4>Update Setiap Hari</h4>
+      <p>Kabar terbaru soal progress kurva dan perjalanan menuju PancakeSwap dibagikan setiap hari.</p>
+    </div>
   </div>
 </div>
 
 <section id="tentang">
   <div class="wrap">
-    <h3 class="title">Tentang <span>$TCOM</span></h3>
+    <h3 class="title">Selamat Datang di <span>Token Community</span></h3>
     <p class="subtitle">Token yang lahir dari komunitas, tumbuh bersama komunitas.</p>
-    <div class="about-box">
+    <div class="welcome-text">
       <p><b>Saya menciptakan token $TCOM sendiri, terinspirasi dari semua token yang sudah terdaftar di bursa</b> — dari situlah ide TOKEN COMMUNITY lahir.</p>
-      <p>$TCOM adalah token komunitas: tidak ada presale, tidak ada alokasi khusus untuk orang dalam. Semua orang mulai dari titik yang sama di bonding curve four.meme — siapa cepat, dia yang awal.</p>
-      <p>Ketika kurva bonding terpenuhi (target 17,8 BNB), likuiditas $TCOM otomatis pindah ke PancakeSwap dan perjalanan berikutnya ditentukan oleh komunitasnya.</p>
+      <p>$TCOM adalah token komunitas di BNB Chain yang diluncurkan secara fair lewat four.meme pada 26 November 2026. Ketika kurva bonding terpenuhi (target 17,8 BNB), likuiditas $TCOM otomatis pindah ke PancakeSwap dan perjalanan berikutnya ditentukan oleh komunitasnya.</p>
+      <div class="chips">
+        <div class="chip">Supply <b>1.000.000.000 $TCOM</b></div>
+        <div class="chip">Jaringan <b>BNB Chain</b></div>
+        <div class="chip">Tax <b>0%</b></div>
+        <div class="chip">Target Kurva <b>17,8 BNB</b></div>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="tokenomics" style="padding-top:0">
+<section id="tokenomics" class="alt">
   <div class="wrap">
     <h3 class="title">Tokeno<span>mics</span></h3>
     <p class="subtitle">Sederhana dan transparan — semua angka bisa dicek langsung di four.meme.</p>
     <div class="grid">
-      <div class="card"><div class="num">🪙</div><h4>Total Supply</h4><b class="big">1.000.000.000 $TCOM</b><p>Pasokan tetap, dicetak sekali saat launching di four.meme.</p></div>
-      <div class="card"><div class="num">📈</div><h4>Bonding Curve</h4><b class="big">800.000.000 (80%)</b><p>Dijual terbuka untuk publik lewat bonding curve four.meme dengan harga yang naik mengikuti permintaan.</p></div>
-      <div class="card"><div class="num">💧</div><h4>Cadangan Pool</h4><b class="big">20%</b><p>Dicadangkan sebagai token pool likuiditas untuk kelulusan ke PancakeSwap.</p></div>
-      <div class="card"><div class="num">🧾</div><h4>Tax</h4><b class="big">0% — OFF</b><p>Tidak ada pajak beli/jual. Yang kamu bayar, itu yang kamu dapat.</p></div>
-      <div class="card"><div class="num">🛡️</div><h4>Antisniper</h4><b class="big">ON</b><p>Proteksi antisniper aktif sejak launching untuk menjaga awal yang adil.</p></div>
-      <div class="card"><div class="num">🎓</div><h4>Kelulusan</h4><b class="big">PancakeSwap</b><p>Kurva penuh di 17,8 BNB → likuiditas dibuat di PancakeSwap dan $TCOM diperdagangkan bebas di DEX.</p></div>
+      <div class="card" data-search="total supply pasokan tetap 1 miliar"><div class="num">🪙</div><h4>Total Supply</h4><b class="big">1.000.000.000 $TCOM</b><p>Pasokan tetap, dicetak sekali saat launching di four.meme.</p></div>
+      <div class="card" data-search="bonding curve dijual publik 800 juta 80 persen"><div class="num">📈</div><h4>Bonding Curve</h4><b class="big">800.000.000 (80%)</b><p>Dijual terbuka untuk publik lewat bonding curve four.meme dengan harga yang naik mengikuti permintaan.</p></div>
+      <div class="card" data-search="cadangan pool likuiditas 20 persen pancakeswap"><div class="num">💧</div><h4>Cadangan Pool</h4><b class="big">20%</b><p>Dicadangkan sebagai token pool likuiditas untuk kelulusan ke PancakeSwap.</p></div>
+      <div class="card" data-search="tax pajak 0 persen off beli jual"><div class="num">🧾</div><h4>Tax</h4><b class="big">0% — OFF</b><p>Tidak ada pajak beli/jual. Yang kamu bayar, itu yang kamu dapat.</p></div>
+      <div class="card" data-search="antisniper proteksi on aman launching"><div class="num">🛡️</div><h4>Antisniper</h4><b class="big">ON</b><p>Proteksi antisniper aktif sejak launching untuk menjaga awal yang adil.</p></div>
+      <div class="card" data-search="kelulusan graduation pancakeswap dex 17,8 bnb"><div class="num">🎓</div><h4>Kelulusan</h4><b class="big">PancakeSwap</b><p>Kurva penuh di 17,8 BNB → likuiditas dibuat di PancakeSwap dan $TCOM diperdagangkan bebas di DEX.</p></div>
     </div>
   </div>
 </section>
 
-<section id="cara-beli" style="padding-top:0">
+<section id="cara-beli">
   <div class="wrap">
     <h3 class="title">Cara <span>Beli</span></h3>
     <p class="subtitle">Empat langkah, selesai dalam hitungan menit.</p>
     <div class="grid">
-      <div class="card"><div class="num">1️⃣</div><h4>Buka Halaman Token</h4><p>Klik tombol "Beli $TCOM" di situs ini atau buka langsung halaman $TCOM di four.meme.</p></div>
-      <div class="card"><div class="num">2️⃣</div><h4>Hubungkan Wallet</h4><p>Hubungkan wallet kamu (mis. Binance Wallet / MetaMask) dan pastikan jaringannya <b>BNB Smart Chain</b>.</p></div>
-      <div class="card"><div class="num">3️⃣</div><h4>Masukkan Jumlah BNB</h4><p>Isi jumlah BNB yang ingin dibelikan — mulai dari jumlah kecil pun bisa. Sisakan sedikit BNB untuk gas.</p></div>
-      <div class="card"><div class="num">4️⃣</div><h4>Klik Buy</h4><p>Konfirmasi transaksi di wallet. $TCOM langsung masuk ke wallet kamu. Harga mengikuti kurva — makin awal, makin murah.</p></div>
+      <div class="card" data-search="cara beli langkah 1 buka halaman token four.meme"><div class="num">1️⃣</div><h4>Buka Halaman Token</h4><p>Klik tombol "Beli $TCOM" di situs ini atau buka langsung halaman $TCOM di four.meme.</p></div>
+      <div class="card" data-search="cara beli langkah 2 hubungkan wallet binance metamask bnb smart chain"><div class="num">2️⃣</div><h4>Hubungkan Wallet</h4><p>Hubungkan wallet kamu (mis. Binance Wallet / MetaMask) dan pastikan jaringannya <b>BNB Smart Chain</b>.</p></div>
+      <div class="card" data-search="cara beli langkah 3 masukkan jumlah bnb gas"><div class="num">3️⃣</div><h4>Masukkan Jumlah BNB</h4><p>Isi jumlah BNB yang ingin dibelikan — mulai dari jumlah kecil pun bisa. Sisakan sedikit BNB untuk gas.</p></div>
+      <div class="card" data-search="cara beli langkah 4 klik buy konfirmasi transaksi"><div class="num">4️⃣</div><h4>Klik Buy</h4><p>Konfirmasi transaksi di wallet. $TCOM langsung masuk ke wallet kamu. Harga mengikuti kurva — makin awal, makin murah.</p></div>
     </div>
+    <p class="noresult" id="noResult">Tidak ada hasil untuk kata kunci itu — coba kata lain, misalnya "beli" atau "supply".</p>
   </div>
 </section>
 
-<section id="kontrak" class="contract">
+<section id="kontrak" class="alt">
   <div class="wrap">
     <h3 class="title">Alamat <span>Kontrak</span></h3>
     <p class="subtitle">Selalu cocokkan alamat kontrak dari situs resmi ini — jangan percaya alamat dari sumber lain.</p>
@@ -207,10 +254,10 @@
     <h3 class="title">Gabung <span>Komunitas</span></h3>
     <p class="subtitle">Semua pengumuman resmi $TCOM hanya keluar lewat kanal-kanal ini.</p>
     <div class="comm">
-      <a href="https://t.me/tokencommunity26" target="_blank" rel="noopener"><div class="ic">✈️</div><h4>Telegram</h4><p>Channel resmi Token Community — pengumuman & update terbaru.</p></a>
-      <a href="https://t.me/tokencommunity_officialgroup" target="_blank" rel="noopener"><div class="ic">💬</div><h4>Grup Diskusi</h4><p>Grup obrolan resmi Token Community — ngobrol & tanya jawab antar anggota.</p></a>
-      <a href="https://x.com/trandanalisis" target="_blank" rel="noopener"><div class="ic">𝕏</div><h4>X (Twitter)</h4><p>@trandanalisis — kabar dan aktivitas komunitas sehari-hari.</p></a>
-      <a href="https://four.meme/token/0x9f768bf5399679815ed0461f36cbce0133814444?code=MZ5Q2CUCKCPY" target="_blank" rel="noopener"><div class="ic">🐸</div><h4>four.meme</h4><p>Halaman resmi token — grafik kurva, beli & jual $TCOM.</p></a>
+      <a href="https://t.me/tokencommunity26" target="_blank" rel="noopener"><div class="ic">✈️</div><h4>Channel Telegram</h4><p>Pengumuman & update resmi Token Community.</p></a>
+      <a href="https://t.me/tokencommunity_officialgroup" target="_blank" rel="noopener"><div class="ic">💬</div><h4>Grup Diskusi</h4><p>Obrolan & tanya jawab antar anggota komunitas.</p></a>
+      <a href="https://x.com/trandanalisis" target="_blank" rel="noopener"><div class="ic">𝕏</div><h4>X (Twitter)</h4><p>@trandanalisis — kabar komunitas sehari-hari.</p></a>
+      <a href="https://four.meme/token/0x9f768bf5399679815ed0461f36cbce0133814444?code=MZ5Q2CUCKCPY" target="_blank" rel="noopener"><div class="ic">🐸</div><h4>four.meme</h4><p>Halaman resmi token — grafik kurva, beli & jual.</p></a>
     </div>
   </div>
 </section>
@@ -235,6 +282,25 @@ function copyCA(btn){
     document.body.removeChild(ta); done();
   }
 }
+function doSearch(e){
+  e.preventDefault();
+  var q = document.getElementById('searchInput').value.trim().toLowerCase();
+  var items = document.querySelectorAll('[data-search]');
+  var found = 0, first = null;
+  items.forEach(function(el){
+    var hit = !q || (el.getAttribute('data-search') + ' ' + el.textContent).toLowerCase().indexOf(q) !== -1;
+    el.style.outline = hit && q ? '3px solid #f5c542' : '';
+    if (hit && q) { found++; if (!first) first = el; }
+  });
+  var nr = document.getElementById('noResult');
+  nr.style.display = (q && found === 0) ? 'block' : 'none';
+  if (first) first.scrollIntoView({behavior:'smooth', block:'center'});
+  return false;
+}
+document.addEventListener('click', function(e){
+  var box = document.getElementById('quickBox');
+  if (box && !box.contains(e.target)) box.classList.remove('open');
+});
 </script>
 </body>
 </html>
